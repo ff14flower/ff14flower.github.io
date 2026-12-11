@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF14 팬페스티벌 축하 화환 모금</title>
+<meta name="claude:search" content="파이널판타지14 팬페스티벌 2027 운영진 캐릭터 축하 화환 모금 안내 사이트. 모금 기간, 목표액, 참여 방법과 입금 계좌, 예산, 진행 일정, 정산 원칙을 한 페이지에서 볼 수 있습니다. 블루·옐로·하늘색·핑크의 동그랗고 귀여운 말풍선과 버블 디자인의 팬 서포트 공지 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* VOICE occasion, cheerful fan-support notice
+   IDEA a round flower-bubble sticker sheet, every block a pill or speech bubble
+   PICTURE a cluster of theme-colour flower bubbles around a little crystal
+   COLOUR white ground, royal blue lead, sky fields, pink and yellow accents
+   TYPE Jua display + Gowun Dodum text
+   LAYOUT title + bubble picture on top; round cards in two columns, one on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1631);--ink:light-dark(#1e2440,#eef2ff);--sub:light-dark(#59607a,#b6bfdc);--card:light-dark(#f3f7ff,#18224a);--line:light-dark(#dfe6fb,#2a3770);--blue:light-dark(#4068f8,#7d97ff);--bd:light-dark(#2a48c0,#a9bbff);--sky:#a0e0f8;--skyf:light-dark(#e4f6fd,#13304a);--pk:#f878a0;--pkd:light-dark(#c84878,#ff9dbc);--pkf:light-dark(#fff0f5,#3a1a2c);--yl:#f8c058;--ylf:light-dark(#fff7e6,#3a2d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.65 'Gowun Dodum','Noto Sans KR',sans-serif;overflow-x:clip}
+h1,h2,h3,.jua{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1}
+p{margin:0}
+a{color:var(--bd)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.card{background:var(--card);border-radius:32px;padding:clamp(20px,3vw,30px)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 18px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;padding:0 24px;border:0;font:20px 'Jua',sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border-radius:999px;padding:8px 16px;font:17px 'Jua',sans-serif}
+.nav a:hover{background:var(--skyf)}
+</style>
+<nav class="nav" aria-label="섹션"><div class="wrap">
+<a href="#about">화환 소개</a><a href="#join">참여 방법</a><a href="#budget">예산</a><a href="#schedule">일정</a><a href="#settle">정산</a>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;text-wrap:balance}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 b{font-weight:400;color:var(--pkd)}
+.bubble{position:relative;display:inline-block;margin-top:18px;background:var(--blue);color:#fff;border-radius:28px;padding:12px 24px;font:22px 'Jua',sans-serif}
+.bubble::after{content:'';position:absolute;left:34px;bottom:-12px;border:12px solid transparent;border-top-color:var(--blue);border-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.stat{border-radius:26px;padding:14px 16px;background:var(--skyf)}
+.stat:nth-child(2){background:var(--pkf)}.stat:nth-child(3){background:var(--ylf)}
+.stat span{display:block;font-size:14px;color:var(--sub)}
+.stat strong{font:clamp(20px,2.6vw,26px) 'Jua',sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.b1{background:var(--blue);color:#fff}.b2{background:var(--yl);color:#3a2a00}
+.pic{aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.pic svg{width:100%;height:100%;display:block}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.float{animation:bob 4s ease-in-out infinite}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.pic{max-width:360px;order:-1}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){grid-column:span 2}}
+</style>
+<header class="band"><div class="wrap hero">
+<div>
+<p class="pill" style="background:var(--skyf);color:var(--bd)">파이널판타지14 팬페스티벌 2027 in 서울</p>
+<h1 style="margin-top:16px"><span class="ln">2027 FF14</span><span class="ln">한국 팬페스티벌</span><span class="ln"><b>축하 화환</b> 모금</span></h1>
+<p class="bubble">모험가의 가장 든든한 파트너에게</p>
+<div class="stats">
+<div class="stat"><span>모금 기간</span><strong class="num">12.12 ~ 1.17</strong></div>
+<div class="stat"><span>모금 목표</span><strong class="num">80만 원</strong></div>
+<div class="stat"><span>참여 금액</span><strong class="num">1천 원부터</strong></div>
+</div>
+<div class="acts">
+<a class="btn b1" href="https://forms.gle/XpDUkMD5JSumoJyS7">참여 폼 작성하기</a>
+<button class="btn b2" type="button" id="copyTop">계좌 복사</button>
+</div>
+<p id="copyMsg" role="status" style="margin-top:10px;color:var(--sub);min-height:1.6em"></p>
+</div>
+<div class="pic" aria-hidden="true"><svg id="art" viewBox="0 0 520 520"></svg></div>
+</div></header>
+
+<style>
+.prog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
+.bar{grid-column:1/-1;height:26px;border-radius:999px;background:var(--bg);overflow:hidden;border:2px solid var(--line)}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--blue))}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap card prog">
+<h3 style="font-size:24px">모금 현황</h3>
+<p class="num jua" style="font-size:22px"><span id="raised">0원</span> / 800,000원</p>
+<div class="bar"><i id="fill"></i></div>
+<p style="grid-column:1/-1;color:var(--sub);font-size:14px">모금 기간 동안 주 1회 업데이트해요. <span id="asof">2026.12.12 기준</span></p>
+</div></section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.feat{border-radius:32px;padding:26px}
+.feat .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
+.feat h3{font-size:24px;margin-bottom:6px}
+.feat p{color:var(--sub)}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.msg{display:flex;gap:12px;align-items:center}
+.msg.r{flex-direction:row-reverse}
+.av{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:20px 'Jua',sans-serif;color:#fff}
+.say{border-radius:26px;padding:12px 20px;background:var(--card);max-width:620px}
+.say a{color:inherit;text-decoration:none}.say a:hover b,.say a:focus-visible b{text-decoration:underline}.say .x{display:inline-block;margin-left:6px;font-size:13px;color:var(--bd);white-space:nowrap}
+.say b{font-family:'Jua',sans-serif;font-weight:400;font-size:19px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about" style="background:var(--skyf)"><div class="wrap">
+<h2>이런 화환을 보내요</h2>
+<p style="margin-top:10px;max-width:68ch">한국 서비스를 함께 만들어 온 운영진 분들께, 모험가들의 마음을 모아 감사 인사를 전하는 프로젝트예요. 모금액은 화환과 패널, 명단 책자 제작 실비에만 쓰여요.</p>
+<div class="grid3">
+<div class="feat" style="background:var(--bg)"><div class="dot" style="background:var(--blue)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l5 10-5 10-5-10z"/></svg></div><h3>운영진 캐릭터 일러스트</h3><p>메인 운영진 3명을 중앙에 크게, 운영진 7명을 SD로 둘러 전체가 어머니 크리스탈 모양을 이뤄요. FF14 공식 일러스트의 구도를 오마주했어요.</p></div>
+<div class="feat" style="background:var(--bg)"><div class="dot" style="background:var(--pk)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="9" r="4"/><circle cx="7" cy="14" r="3"/><circle cx="17" cy="14" r="3"/><path d="M12 13v9"/></svg></div><h3>테마 컬러 오브제 화환</h3><p>팬페스티벌 테마 컬러인 블루·하늘색·핑크·옐로로 꾸민 약 1.2 × 2.0m 화환이에요. 일러스트는 그림 모양대로 자른 폼보드 패널로 중앙에 세워요.</p></div>
+<div class="feat" style="background:var(--bg)"><div class="dot" style="background:var(--yl)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3a2a00" stroke-width="2"><path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-5a2 2 0 00-2 2v13a2 2 0 012-2h5z"/></svg></div><h3>참여 모험가 명단 책자</h3><p>함께해 주신 모험가 이름을 A5 책자로 만들어 화환과 함께 주최 측에 전달해요.</p></div>
+</div>
+<h3 style="font-size:22px;margin-top:26px">참여 협력</h3>
+<div class="chat" style="margin-top:12px">
+<div class="msg"><div class="av" style="background:var(--blue)">LD</div><p class="say"><a href="https://x.com/MO_RIBUS"><b>방랑화가</b> <span class="x">@MO_RIBUS ↗</span></a><br>메인 운영진 3명 일러스트</p></div>
+<div class="msg r"><div class="av" style="background:var(--pk)">SD</div><p class="say"><a href="https://x.com/bogopic___"><b>보고밥</b> <span class="x">@bogopic___ ↗</span></a><br>운영진 7명 SD 일러스트</p></div>
+</div>
+<p style="margin-top:12px;color:var(--sub);font-size:14px">일러스트는 두 작가님이 함께 참여하는 모험가로서 무상으로 협력해 주시는 부분이에요.</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.step{text-align:center;border-radius:32px;padding:22px 16px;border:2px solid var(--line)}
+.step .n{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font:28px 'Jua',sans-serif;color:#fff;background:var(--blue)}
+.step:nth-child(2) .n{background:var(--pk)}.step:nth-child(3) .n{background:var(--yl);color:#3a2a00}
+.step h3{font-size:22px}.step p{color:var(--sub);font-size:15px}
+.acc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px;background:var(--blue);color:#fff;border-radius:32px;padding:20px 26px}
+.acc .jua{font-size:clamp(22px,3vw,28px)}
+.acc .btn{background:#fff;color:var(--bd)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;margin-top:16px}
+.kv dt{font-family:'Jua',sans-serif;color:var(--bd)}.kv dd{margin:0}
+.notes{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--sub)}
+.notes li{padding-left:22px;position:relative}.notes li::before{content:'';position:absolute;left:4px;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--pk)}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.acc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="join"><div class="wrap">
+<h2>참여 방법</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>입금</h3><p>1천 원 이상 원하는 금액을 계좌로 입금</p></div>
+<div class="step"><div class="n">2</div><h3>폼 작성</h3><p>입금 정보와 책자에 실릴 이름을 적어 주세요</p></div>
+<div class="step"><div class="n">3</div><h3>확인</h3><p>주 1회 모금 현황을 공지해요</p></div>
+</div>
+<div class="acc">
+<div><p style="font-size:15px;opacity:.85">입금 계좌</p><p class="jua num">카카오뱅크 3333-39-2151762</p><p>예금주 ㅇㅈㅎ</p></div>
+<button class="btn" type="button" id="copyAcc">계좌번호 복사</button>
+</div>
+<div class="card" style="margin-top:16px">
+<dl class="kv">
+<dt>모금 기간</dt><dd>2026.12.12(토) ~ 2027.1.17(일)</dd>
+<dt>참여 폼</dt><dd><a href="https://forms.gle/XpDUkMD5JSumoJyS7">forms.gle/XpDUkMD5JSumoJyS7</a></dd>
+<dt>참여 금액</dt><dd>1천 원부터</dd>
+<dt>폼 입력 항목</dt><dd>입금자명, 입금액, 책자에 실릴 이름, 환불용 연락 수단(SNS 계정 등)</dd>
+<dt>책자 표기</dt><dd>캐릭터명@서버 또는 닉네임 (원하면 ‘익명의 모험가’)</dd>
+<dt>문의</dt><dd><a href="https://forms.gle/vHu4GfKTDzdfZs7BA">질문용 구글 폼</a></dd>
+</dl>
+<ul class="notes">
+<li>책자에는 이름만 싣고 금액은 적지 않아요.</li>
+<li>입금자명과 연락 수단은 입금 확인과 환불에만 쓰고, 프로젝트가 끝나면 파기해요.</li>
+<li>책자 인쇄 일정 때문에 모금 마감 후에는 명단을 추가할 수 없어요.</li>
+</ul>
+</div>
+</div></section>
+
+<style>
+.rows{display:grid;gap:12px;margin-top:22px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:14px;align-items:center}
+.row .lab b{font-family:'Jua',sans-serif;font-weight:400;font-size:19px;display:block}
+.row .lab small{color:var(--sub);font-size:13px}
+.track{height:22px;border-radius:999px;background:var(--card)}
+.track i{display:block;height:100%;border-radius:999px}
+.row .v{font-family:'Jua',sans-serif;font-size:20px;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;border-radius:999px;background:var(--pkf);padding:14px 26px}
+.total .jua{font-size:clamp(24px,3.4vw,32px);color:var(--pkd)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="budget" style="background:var(--ylf)"><div class="wrap">
+<h2>예산</h2>
+<p style="margin-top:10px">오브제 화환은 꽃집과 60만 원으로 확정했고, 폼보드 패널은 주최자가 직접 주문해 꽃집으로 보내요. 예상 총비용은 약 69만~71만 원이에요.</p>
+<div class="rows" id="rows"></div>
+<div class="total"><span class="jua" style="color:var(--ink);font-size:22px">모금 목표</span><span class="jua num">800,000원</span></div>
+<p style="margin-top:12px;color:var(--sub);font-size:14px">폼보드 패널은 예상 단가로, 최종 사이즈에 따라 조금 달라질 수 있어요. 실제 지출은 영수증과 함께 정산 공지에서 공개해요.</p>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:4px}
+.tl li{display:grid;grid-template-columns:max-content 34px minmax(0,1fr);gap:14px;align-items:start}
+.tl .d{font-family:'Jua',sans-serif;font-size:18px;white-space:nowrap;text-align:right;min-width:9.5em;padding-top:4px}
+.tl .o{width:34px;height:34px;border-radius:50%;border:6px solid var(--sky);background:var(--bg);position:relative}
+.tl li:not(:last-child) .o::after{content:'';position:absolute;left:50%;top:28px;width:4px;height:34px;margin-left:-2px;background:var(--line)}
+.tl .t{padding:4px 0 18px}
+.tl li.k .o{border-color:var(--pk)}.tl li.k .t{font-weight:700}
+@media(max-width:600px){.tl li{grid-template-columns:28px minmax(0,1fr)}.tl .d{grid-column:2;text-align:left;min-width:0;padding:0}.tl .o{grid-row:1/3;width:28px;height:28px;border-width:5px}.tl .t{grid-column:2;padding-top:0}}
+</style>
+<section class="band" id="schedule"><div class="wrap">
+<h2>진행 일정</h2>
+<ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.three .card h3{font-size:22px;margin-bottom:8px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+</style>
+<section class="band" id="settle" style="background:var(--pkf)"><div class="wrap">
+<h2>정산과 남는 금액</h2>
+<p style="margin-top:10px">모금액은 화환 프로젝트에만 쓰고, 사용 내역은 영수증과 함께 1월 중간 정산과 3월 말 최종 정산 때 공개해요.</p>
+<div class="three">
+<div class="card" style="background:var(--bg)"><h3 style="color:var(--bd)">목표보다 많이 모이면</h3><p>화환 꽃 장식 보강에 먼저 쓰고, 남는 금액은 ‘빛의 전사’ 이름으로 아동단체에 기부하고 기부 영수증을 공개해요.</p></div>
+<div class="card" style="background:var(--bg)"><h3 style="color:var(--pkd)">목표에 못 미치면</h3><p>화환 장식 규모를 조정해 맞추고, 부족분은 주최자가 가능한 범위에서 최대한 부담해요.</p></div>
+<div class="card" style="background:var(--bg)"><h3>프로젝트가 취소되면</h3><p>이미 지급한 비용을 뺀 금액을 참여 금액 비율대로, 폼에 남긴 연락 수단으로 환불해요.</p></div>
+</div>
+<p style="margin-top:12px;color:var(--sub);font-size:14px">정산 공지에는 항목별 지출액, 총모금액, 잔액을 적고 개인별 입금액은 적지 않아요.</p>
+</div></section>
+
+
+<style>
+.foot{background:var(--blue);color:#fff;text-align:center;border-radius:48px 48px 0 0}
+.foot h2{color:#fff}
+.foot .btn{background:#fff;color:var(--bd);margin-top:18px}
+</style>
+<footer class="band foot"><div class="wrap">
+<h2>함께 마음을 전해 주세요</h2>
+<p style="margin-top:10px">모금 2026.12.12 ~ 2027.1.17 · 전시 2027.3.13 ~ 3.14 킨텍스 제2전시장 9홀</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px"><a class="btn" style="margin:0" href="https://forms.gle/XpDUkMD5JSumoJyS7">참여 폼 작성하기</a><a class="btn" style="margin:0;background:var(--yl);color:#3a2a00" href="https://forms.gle/vHu4GfKTDzdfZs7BA">질문 폼 바로가기</a></div>
+<p style="margin-top:14px;font-size:14px;opacity:.85">궁금한 점은 질문 폼으로 남겨 주세요 · forms.gle/vHu4GfKTDzdfZs7BA</p>
+</div></footer>
+
+<script>
+{
+const RAISED=0, GOAL=800000, ACC='3333392151762';
+const won=n=>n.toLocaleString('ko-KR')+'원';
+document.getElementById('raised').textContent=won(RAISED);
+document.getElementById('fill').style.width=Math.min(100,RAISED/GOAL*100)+'%';
+
+const budget=[['오브제 화환','꽃집 제작 · 확정',600000,'var(--blue)'],['폼보드 패널','약 70 × 105cm · 10mm',60000,'var(--sky)'],['명단 책자','A5 중철 3권',40000,'var(--yl)'],['예비비','목표액과 예상 비용 중간값의 차액',100000,'var(--pk)'],['일러스트','두 작가님 무상 협력',0,'var(--line)']];
+document.getElementById('rows').innerHTML=budget.map(([a,b,v,c])=>`<div class="row"><div class="lab"><b>${a}</b><small>${b}</small></div><div class="track"><i style="width:${Math.max(v/GOAL*100,v?2:0)}%;background:${c}"></i></div><div class="v num">${a==='명단 책자'?'30,000~50,000원':a==='예비비'?'약 '+won(v):won(v)}</div></div>`).join('');
+
+const tl=[['2026.12.11','일러스트 협력 확정'],['12.12 ~ 1.17','모금 진행, 주 1회 현황 공지',1],['12월 말','운영진 캐릭터 자료를 작가님들께 전달'],['1월','일러스트 러프, 꽃집과 패널 사이즈 확정'],['1.18','모금 마감, 꽃집 오브제 화환 결제, 명단 확정과 중간 정산 공개',1],['1월 4주','일러스트 선화'],['2.14','일러스트 최종 완성'],['2월 하순','폼보드 패널 주문(꽃집으로 배송), 명단 책자 인쇄'],['3.2 ~ 3.5','꽃집에서 패널과 꽃 장식 조립'],['3.10 ~ 3.11','화환과 책자 행사장 도착',1],['3.13 ~ 3.14','팬페스티벌 행사장 전시',1],['3월 말','최종 정산과 현장 사진 공개']];
+document.getElementById('tl').innerHTML=tl.map(([d,t,k])=>`<li class="${k?'k':''}"><span class="d">${d}</span><span class="o"></span><span class="t">${t}</span></li>`).join('');
+
+
+const msg=document.getElementById('copyMsg');
+const copy=async()=>{try{await navigator.clipboard.writeText(ACC);msg.textContent='계좌번호를 복사했어요 · 카카오뱅크 3333-39-2151762';}catch(e){msg.textContent='복사가 안 되면 직접 적어 주세요 · 카카오뱅크 3333-39-2151762 (ㅇㅈㅎ)';}};
+document.getElementById('copyTop').addEventListener('click',copy);
+document.getElementById('copyAcc').addEventListener('click',async e=>{await copy();e.target.textContent='복사했어요';setTimeout(()=>e.target.textContent='계좌번호 복사',1800);});
+
+// hero art: flower bubbles around a crystal
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const C=[['#4068f8','#2a48c0'],['#a0e0f8','#4aa8d8'],['#ffffff','#b8c2dc'],['#f878a0','#c84878'],['#f8c058','#c89020']];
+const pick=[0,1,2,3,0,1,4,2,0,3,1,2,0,4,1,3,2,0];
+let g='<defs><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4f6fd"/><stop offset="1" stop-color="#7d97ff"/></linearGradient></defs>';
+g+='<circle cx="260" cy="260" r="236" fill="var(--skyf)"/>';
+g+='<ellipse cx="260" cy="248" rx="96" ry="150" fill="#a0e0f8" opacity=".35"/>';
+g+='<g class="float"><polygon points="260,92 196,236 260,262 " fill="#e4f6fd"/><polygon points="260,92 260,262 324,236" fill="#a0e0f8"/><polygon points="196,236 260,262 260,410" fill="#8fa6ff"/><polygon points="260,262 324,236 260,410" fill="#4068f8"/><polygon points="260,92 196,236 260,410 324,236" fill="none" stroke="#2a48c0" stroke-width="5" stroke-linejoin="round"/></g>';
+const star=(x,y,z,c)=>`<path d="M${x} ${y-z}Q${x} ${y} ${x+z} ${y}Q${x} ${y} ${x} ${y+z}Q${x} ${y} ${x-z} ${y}Q${x} ${y} ${x} ${y-z}Z" fill="${c}"/>`;
+g+=star(160,150,24,'#f8c058')+star(372,196,18,'#f878a0')+star(170,350,14,'#f878a0')+star(360,340,22,'#f8c058');
+document.getElementById('art').innerHTML=g;
+}
+</script>
+</body>
+</html>
