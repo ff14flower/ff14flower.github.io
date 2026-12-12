@@ -339,6 +339,38 @@ a{color:var(--bd)}
  <div class="qw-act"><button class="qw-ok" id="qwOk" type="button" style="border:0;cursor:pointer">수락</button></div>
 </div></div>
 
+<style>
+.bgm{position:fixed;top:10px;right:12px;z-index:60;display:flex;align-items:center;gap:10px;width:260px;padding:8px 12px 8px 8px;border-radius:14px;background:rgba(200,200,204,.78);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.12);color:#fff;font-family:'Noto Sans KR',sans-serif}
+.bgm-disc{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#c8c8cc 0 7px,#a9a9ae 8px 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);border:0;padding:0;cursor:pointer}
+.bgm.on .bgm-disc{animation:bgmspin 4s linear infinite}
+@keyframes bgmspin{to{transform:rotate(360deg)}}
+.bgm-r{flex:1;display:flex;flex-direction:column;gap:5px}
+.bgm-bar{position:relative;height:3px;border-radius:2px;background:rgba(255,255,255,.55);cursor:pointer}
+.bgm-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:#fff}
+.bgm-bar i::after{content:'';position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:#fff}
+.bgm-c{display:flex;align-items:center;gap:6px}
+.bgm-c button{border:0;background:none;padding:2px;color:#fff;cursor:pointer;display:grid;place-items:center;min-width:26px;min-height:26px}
+.bgm-c button:focus-visible,.bgm-disc:focus-visible{outline:2px solid #4068f8;outline-offset:2px}
+.bgm-c svg{display:block;fill:#fff}
+.bgm-v{margin-left:auto;display:flex;align-items:center;gap:4px}
+.bgm-v input{width:46px;accent-color:#fff;height:14px}
+.bgm-yt{position:fixed;width:1px;height:1px;left:-9999px;top:0;opacity:0;pointer-events:none}
+@media(max-width:600px){.bgm{width:auto;padding:6px;gap:6px}.bgm-r{flex:none}.bgm-bar,.bgm-v,.bgm-c .sk{display:none}.bgm-disc{width:36px;height:36px}.nav .wrap{padding-right:96px}}
+@media (prefers-reduced-motion:reduce){.bgm.on .bgm-disc{animation:none}}
+</style>
+<div class="bgm" id="bgm" aria-label="배경음악">
+<button class="bgm-disc" id="bgmDisc" type="button" aria-label="재생/일시정지"></button>
+<div class="bgm-r">
+<div class="bgm-bar" id="bgmBar" aria-hidden="true"><i id="bgmFill"></i></div>
+<div class="bgm-c">
+<button class="sk" type="button" id="bgmPrev" aria-label="처음으로"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M9 0v12L0 6zM18 0v12L9 6z"/></svg></button>
+<button type="button" id="bgmPlay" aria-label="재생"><svg id="bgmIc" width="14" height="16" viewBox="0 0 14 16"><path d="M1 0l13 8-13 8z"/></svg></button>
+<button class="sk" type="button" id="bgmNext" aria-label="15초 앞으로"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 0l9 6-9 6zM9 0l9 6-9 6z"/></svg></button>
+<span class="bgm-v"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 4h3l4-3v10L3 8H0z"/><path d="M10 3q2 3 0 6M12.5 1.5q3.5 4.5 0 9" fill="none" stroke="#fff" stroke-width="1.3"/></svg><input id="bgmVol" type="range" min="0" max="100" value="40" aria-label="볼륨"></span>
+</div></div>
+<div class="bgm-yt"><div id="bgmYT"></div></div>
+</div>
+
 <script>
 {
 const RAISED=0, GOAL=800000, ACC='3333392151762';
@@ -372,6 +404,22 @@ document.getElementById('art').innerHTML=g;
 }
 
 {const qw=document.getElementById('qw'),ok=document.getElementById('qwOk');const close=()=>{qw.hidden=true;document.body.style.overflow=''};document.body.style.overflow='hidden';ok.focus({preventScroll:true});ok.addEventListener('click',close);qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!qw.hidden)close()});}
+
+{const PAUSE='<rect x="1" y="0" width="4" height="16" rx="1"/><rect x="9" y="0" width="4" height="16" rx="1"/>',PLAY='<path d="M1 0l13 8-13 8z"/>';
+const el=id=>document.getElementById(id);let pl=null,ready=false,want=true;
+const setUI=on=>{el('bgm').classList.toggle('on',on);el('bgmIc').innerHTML=on?PAUSE:PLAY;el('bgmPlay').setAttribute('aria-label',on?'일시정지':'재생')};
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('bgmYT',{videoId:'OyklGmrMyxc',width:1,height:1,playerVars:{autoplay:1,controls:0,playsinline:1,loop:1,playlist:'OyklGmrMyxc'},events:{onReady:e=>{ready=true;e.target.setVolume(+el('bgmVol').value);if(want)e.target.playVideo()},onStateChange:e=>{setUI(e.data===1);if(e.data===0){pl.seekTo(0);pl.playVideo()}}}})};
+const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+const toggle=()=>{if(!ready)return;pl.getPlayerState()===1?pl.pauseVideo():pl.playVideo()};
+el('bgmPlay').addEventListener('click',toggle);el('bgmDisc').addEventListener('click',toggle);
+el('bgmPrev').addEventListener('click',()=>ready&&pl.seekTo(0,true));
+el('bgmNext').addEventListener('click',()=>ready&&pl.seekTo(Math.min(pl.getCurrentTime()+15,pl.getDuration()-1),true));
+el('bgmVol').addEventListener('input',e=>{if(ready){pl.unMute();pl.setVolume(+e.target.value)}});
+el('bgmBar').addEventListener('click',e=>{if(!ready)return;const r=e.currentTarget.getBoundingClientRect();pl.seekTo((e.clientX-r.left)/r.width*pl.getDuration(),true)});
+setInterval(()=>{if(ready&&pl.getDuration){const d=pl.getDuration();if(d)el('bgmFill').style.width=(pl.getCurrentTime()/d*100)+'%'}},500);
+const kick=()=>{if(ready&&pl.getPlayerState()!==1)pl.playVideo()};
+document.getElementById('qwOk')?.addEventListener('click',kick);
+addEventListener('pointerdown',function f(){kick();removeEventListener('pointerdown',f)},{once:true});}
 </script>
 </body>
 </html>
