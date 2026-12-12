@@ -102,8 +102,10 @@ a{color:var(--bd)}
 .prog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
 .bar{grid-column:1/-1;height:26px;border-radius:999px;background:var(--bg);overflow:hidden;border:2px solid var(--line)}
 .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--blue))}
+.prog-sec{position:relative}.prog h3{white-space:nowrap}@media(max-width:520px){.prog{grid-template-columns:1fr}}.prog-sec .prog{position:relative;z-index:1}
+#confetti{position:absolute;left:0;right:0;top:-160px;bottom:-160px;width:100%;height:calc(100% + 320px);pointer-events:none;z-index:0}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap card prog">
+<section class="band prog-sec" style="padding-top:0"><canvas id="confetti" aria-hidden="true"></canvas><div class="wrap card prog">
 <h3 style="font-size:24px">모금 현황</h3>
 <p class="num jua" style="font-size:22px"><span id="raised">0원</span> / 800,000원</p>
 <div class="bar"><i id="fill"></i></div>
@@ -380,7 +382,30 @@ a{color:var(--bd)}
 {
 const RAISED=0, GOAL=800000, ACC='3333392151762';
 const won=n=>n.toLocaleString('ko-KR')+'원';
-const setRaised=(v,d)=>{const pct=Math.min(100,v/GOAL*100);document.getElementById('raised').textContent=won(v)+' ('+Math.round(v/GOAL*100)+'%)';document.getElementById('fill').style.width=pct+'%';if(d)document.getElementById('asof').textContent=d+' 기준'};
+const setRaised=(v,d)=>{const pct=Math.min(100,v/GOAL*100);document.getElementById('raised').textContent=won(v)+' ('+Math.round(v/GOAL*100)+'%)';document.getElementById('fill').style.width=pct+'%';if(v>=GOAL)startConfetti();if(d)document.getElementById('asof').textContent=d+' 기준'};
+/* 100% 달성 시 모금 현황 박스 뒤에서 컨페티 (화면에 보일 때 일정 간격으로 반복) */
+let confettiOn=false;
+const startConfetti=()=>{
+  if(confettiOn||matchMedia('(prefers-reduced-motion: reduce)').matches)return;confettiOn=true;
+  const cv=document.getElementById('confetti'),box=document.querySelector('.prog'),ctx=cv.getContext('2d');
+  const col=['#4068f8','#a0e0f8','#f878a0','#f8c058','#ffffff'];
+  let parts=[],raf=0,timer=0,visible=false;
+  const fit=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+  const burst=()=>{fit();const c=cv.getBoundingClientRect(),b=box.getBoundingClientRect();
+    const cx=b.left-c.left+b.width/2,cy=b.top-c.top+b.height/2;
+    for(let i=0;i<160;i++){const side=Math.random()<.5?-1:1,sp=7+Math.random()*9;
+      const ang=side<0?Math.PI+.25-Math.random()*1.35:-.25-Math.random()*1.35;
+      parts.push({x:cx+side*(b.width/2-30)*Math.random(),y:cy,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-2,w:6+Math.random()*6,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:col[i%col.length],t:0,round:Math.random()<.3})}
+    if(!raf)raf=requestAnimationFrame(tick)};
+  const tick=()=>{const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const Hc=cv.getBoundingClientRect().height;
+    parts=parts.filter(p=>p.y<Hc+20&&p.t<260);
+    for(const p of parts){p.t++;p.vx*=.985;p.vy=p.vy*.985+.22;p.x+=p.vx+Math.sin(p.t/12)*.6;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.globalAlpha=Math.min(1,(260-p.t)/40);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+      if(p.round){ctx.beginPath();ctx.arc(0,0,p.w/2.4,0,7);ctx.fill()}else ctx.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(p.t/8)),p.w,p.h*Math.abs(Math.cos(p.t/8))+1);ctx.restore()}
+    raf=parts.length?requestAnimationFrame(tick):0};
+  new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;clearInterval(timer);
+    if(visible){burst();timer=setInterval(()=>{if(!document.hidden)burst()},7000)}}},{threshold:.5}).observe(box);
+};
 setRaised(RAISED,'');
 fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vS-B5rJOJCL1yVSlFNONVi0rszCGmKB3cVFDB2Ov3ueMhsiOGDOjXgfnBWdxbZI26hsNGTOWTR6qIa9/pub?gid=104457982&single=true&output=csv&t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const row=t.trim().split(/\r?\n/)[1];if(!row)return;const c=row.split(',');const v=parseInt(String(c[0]).replace(/[^\d]/g,''),10);if(!isNaN(v))setRaised(v,String(c[2]||'').replace(/"/g,'').trim())}).catch(()=>{});
 
