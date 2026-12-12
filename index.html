@@ -298,6 +298,9 @@ a{color:var(--bd)}
 .qw-ok:focus-visible{outline:2px solid #f3dc9e;outline-offset:4px}
 @media(max-width:480px){.qw-win{padding:32px 18px 20px}.qw-hd h3{font-size:16px}.qw-img b{font-size:18px}.qw-img img{width:70px}}
 @media(prefers-reduced-motion:reduce){.qw-in{animation:none}}
+.qw-act{flex-direction:column;align-items:center;gap:12px}
+.qw-skip{display:inline-flex;align-items:center;gap:7px;min-height:32px;color:#e9decb;font:500 14px 'Noto Sans KR',sans-serif;cursor:pointer;user-select:none}
+.qw-skip input{width:16px;height:16px;margin:0;accent-color:#c9a15c;cursor:pointer}
 </style>
 <div class="qw" id="qw" role="dialog" aria-modal="true" aria-labelledby="qwT"><div class="qw-in">
  <div class="qw-win">
@@ -336,7 +339,7 @@ a{color:var(--bd)}
   <div class="qw-sec"><p class="qw-h"><i>▤</i>개요</p><p class="qw-tx">FF14 한국 팬페스티벌에서 모험가의 가장 든든한 파트너, 운영진에게 보낼 축하 화환을 모금하고 있다.</p></div>
   <div class="qw-sec"><p class="qw-h"><i>!</i>할 일</p><p class="qw-tx">화환 모금 사이트에서 참여 폼 작성하기<br><small>1,000원부터 · 2026.12.12 ~ 2027.1.17</small></p></div>
  </div>
- <div class="qw-act"><button class="qw-ok" id="qwOk" type="button" style="border:0;cursor:pointer">수락</button></div>
+ <div class="qw-act"><button class="qw-ok" id="qwOk" type="button" style="border:0;cursor:pointer">수락</button><label class="qw-skip"><input type="checkbox" id="qwSkip"> 오늘은 그만보기</label></div>
 </div></div>
 
 <style>
@@ -403,7 +406,8 @@ g+=star(160,150,24,'#f8c058')+star(372,196,18,'#f878a0')+star(170,350,14,'#f878a
 document.getElementById('art').innerHTML=g;
 }
 
-{const qw=document.getElementById('qw'),ok=document.getElementById('qwOk');let fired=false;const close=()=>{if(qw.hidden)return;qw.hidden=true;document.body.style.overflow='';if(!fired){fired=true;window.__questAccept&&window.__questAccept()}};document.body.style.overflow='hidden';ok.focus({preventScroll:true});ok.addEventListener('click',close);qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!qw.hidden)close()});}
+{const qw=document.getElementById('qw'),ok=document.getElementById('qwOk');const today=new Date().toLocaleDateString('sv');let skipped=false;try{skipped=localStorage.getItem('qwSkip')===today}catch(e){}
+let fired=false;const close=()=>{if(qw.hidden)return;try{if(document.getElementById('qwSkip').checked)localStorage.setItem('qwSkip',today)}catch(e){}qw.hidden=true;document.body.style.overflow='';if(!fired){fired=true;window.__questAccept&&window.__questAccept()}};if(skipped){qw.hidden=true;addEventListener('pointerdown',()=>{window.__bgmStart&&window.__bgmStart()},{once:true})}else{document.body.style.overflow='hidden';ok.focus({preventScroll:true})}ok.addEventListener('click',close);qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!qw.hidden)close()});}
 
 {const PAUSE='<rect x="1" y="0" width="4" height="16" rx="1"/><rect x="9" y="0" width="4" height="16" rx="1"/>',PLAY='<path d="M1 0l13 8-13 8z"/>';
 const el=id=>document.getElementById(id);let pl=null,ready=false,want=false;window.__bgmStart=()=>{want=true;if(ready){pl.unMute();pl.setVolume(+el('bgmVol').value);pl.playVideo()}};
