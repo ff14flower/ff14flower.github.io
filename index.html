@@ -340,33 +340,33 @@ a{color:var(--bd)}
 </div></div>
 
 <style>
-.bgm{position:fixed;top:10px;right:12px;z-index:60;display:flex;align-items:center;gap:10px;width:260px;padding:8px 12px 8px 8px;border-radius:14px;background:rgba(200,200,204,.78);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.12);color:#fff;font-family:'Noto Sans KR',sans-serif}
-.bgm-disc{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#c8c8cc 0 7px,#a9a9ae 8px 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);border:0;padding:0;cursor:pointer}
-.bgm.on .bgm-disc{animation:bgmspin 4s linear infinite}
-@keyframes bgmspin{to{transform:rotate(360deg)}}
+.bgm{position:fixed;top:10px;right:12px;z-index:60;display:flex;align-items:center;gap:10px;width:250px;padding:6px 0;color:var(--blue);font-family:'Noto Sans KR',sans-serif}
+.bgm-disc{flex:none;width:30px;height:44px;border:0;padding:0;background:none;cursor:pointer}.bgm-disc svg{display:block;width:100%;height:100%}
+.bgm.on .bgm-disc{animation:bgmbob 1.6s ease-in-out infinite}
+@keyframes bgmbob{50%{transform:translateY(-3px)}}
 .bgm-r{flex:1;display:flex;flex-direction:column;gap:5px}
-.bgm-bar{position:relative;height:3px;border-radius:2px;background:rgba(255,255,255,.55);cursor:pointer}
-.bgm-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:#fff}
-.bgm-bar i::after{content:'';position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:#fff}
+.bgm-bar{position:relative;height:3px;border-radius:2px;background:var(--skyf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sky) 60%,transparent);cursor:pointer}
+.bgm-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--blue)}
+.bgm-bar i::after{content:'';position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
 .bgm-c{display:flex;align-items:center;gap:6px}
-.bgm-c button{border:0;background:none;padding:2px;color:#fff;cursor:pointer;display:grid;place-items:center;min-width:26px;min-height:26px}
+.bgm-c button{border:0;background:none;padding:2px;color:var(--blue);cursor:pointer;display:grid;place-items:center;min-width:26px;min-height:26px}
 .bgm-c button:focus-visible,.bgm-disc:focus-visible{outline:2px solid #4068f8;outline-offset:2px}
-.bgm-c svg{display:block;fill:#fff}
+.bgm-c svg{display:block;fill:var(--blue)}
 .bgm-v{margin-left:auto;display:flex;align-items:center;gap:4px}
-.bgm-v input{width:46px;accent-color:#fff;height:14px}
+.bgm-v input{width:50px;accent-color:#4068f8;height:14px}
 .bgm-yt{position:fixed;width:1px;height:1px;left:-9999px;top:0;opacity:0;pointer-events:none}
-@media(max-width:600px){.bgm{width:auto;padding:6px;gap:6px}.bgm-r{flex:none}.bgm-bar,.bgm-v,.bgm-c .sk{display:none}.bgm-disc{width:36px;height:36px}.nav .wrap{padding-right:96px}}
+@media(max-width:600px){.bgm{width:auto;padding:6px;gap:6px}.bgm-r{flex:none}.bgm-bar,.bgm-v,.bgm-c .sk{display:none}.bgm-disc{width:24px;height:36px}.bgm{padding:6px 8px;border-radius:14px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}.nav .wrap{padding-right:96px}}
 @media (prefers-reduced-motion:reduce){.bgm.on .bgm-disc{animation:none}}
 </style>
 <div class="bgm" id="bgm" aria-label="배경음악">
-<button class="bgm-disc" id="bgmDisc" type="button" aria-label="재생/일시정지"></button>
+<button class="bgm-disc" id="bgmDisc" type="button" aria-label="재생/일시정지"><svg viewBox="196 92 128 318" aria-hidden="true"><polygon points="260,92 196,236 260,262" fill="#e4f6fd"/><polygon points="260,92 260,262 324,236" fill="#a0e0f8"/><polygon points="196,236 260,262 260,410" fill="#8fa6ff"/><polygon points="260,262 324,236 260,410" fill="#4068f8"/><polygon points="260,92 196,236 260,410 324,236" fill="none" stroke="#2a48c0" stroke-width="10" stroke-linejoin="round"/></svg></button>
 <div class="bgm-r">
 <div class="bgm-bar" id="bgmBar" aria-hidden="true"><i id="bgmFill"></i></div>
 <div class="bgm-c">
 <button class="sk" type="button" id="bgmPrev" aria-label="처음으로"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M9 0v12L0 6zM18 0v12L9 6z"/></svg></button>
 <button type="button" id="bgmPlay" aria-label="재생"><svg id="bgmIc" width="14" height="16" viewBox="0 0 14 16"><path d="M1 0l13 8-13 8z"/></svg></button>
 <button class="sk" type="button" id="bgmNext" aria-label="15초 앞으로"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 0l9 6-9 6zM9 0l9 6-9 6z"/></svg></button>
-<span class="bgm-v"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 4h3l4-3v10L3 8H0z"/><path d="M10 3q2 3 0 6M12.5 1.5q3.5 4.5 0 9" fill="none" stroke="#fff" stroke-width="1.3"/></svg><input id="bgmVol" type="range" min="0" max="100" value="40" aria-label="볼륨"></span>
+<span class="bgm-v"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 4h3l4-3v10L3 8H0z"/><path d="M10 3q2 3 0 6M12.5 1.5q3.5 4.5 0 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><input id="bgmVol" type="range" min="0" max="100" value="40" aria-label="볼륨"></span>
 </div></div>
 <div class="bgm-yt"><div id="bgmYT"></div></div>
 </div>
@@ -420,6 +420,8 @@ setInterval(()=>{if(ready&&pl.getDuration){const d=pl.getDuration();if(d)el('bgm
 const kick=()=>{if(ready&&pl.getPlayerState()!==1)pl.playVideo()};
 document.getElementById('qwOk')?.addEventListener('click',kick);
 addEventListener('pointerdown',function f(){kick();removeEventListener('pointerdown',f)},{once:true});}
+
+{const b=document.getElementById('bgm'),pic=document.querySelector('.pic');const place=()=>{if(innerWidth<=600){b.style.right='12px';return}const r=pic.getBoundingClientRect();const edge=r.right-r.width*24/520;b.style.right=Math.max(12,document.documentElement.clientWidth-edge)+'px'};place();addEventListener('resize',place);}
 </script>
 </body>
 </html>
