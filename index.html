@@ -366,7 +366,7 @@ a{color:var(--bd)}
 <button class="sk" type="button" id="bgmPrev" aria-label="처음으로"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M9 0v12L0 6zM18 0v12L9 6z"/></svg></button>
 <button type="button" id="bgmPlay" aria-label="재생"><svg id="bgmIc" width="14" height="16" viewBox="0 0 14 16"><path d="M1 0l13 8-13 8z"/></svg></button>
 <button class="sk" type="button" id="bgmNext" aria-label="15초 앞으로"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 0l9 6-9 6zM9 0l9 6-9 6z"/></svg></button>
-<span class="bgm-v"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 4h3l4-3v10L3 8H0z"/><path d="M10 3q2 3 0 6M12.5 1.5q3.5 4.5 0 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><input id="bgmVol" type="range" min="0" max="100" value="40" aria-label="볼륨"></span>
+<span class="bgm-v"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 4h3l4-3v10L3 8H0z"/><path d="M10 3q2 3 0 6M12.5 1.5q3.5 4.5 0 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><input id="bgmVol" type="range" min="0" max="100" value="30" aria-label="볼륨"></span>
 </div></div>
 <div class="bgm-yt"><div id="bgmYT"></div></div>
 </div>
@@ -403,12 +403,12 @@ g+=star(160,150,24,'#f8c058')+star(372,196,18,'#f878a0')+star(170,350,14,'#f878a
 document.getElementById('art').innerHTML=g;
 }
 
-{const qw=document.getElementById('qw'),ok=document.getElementById('qwOk');const close=()=>{qw.hidden=true;document.body.style.overflow=''};document.body.style.overflow='hidden';ok.focus({preventScroll:true});ok.addEventListener('click',close);qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!qw.hidden)close()});}
+{const qw=document.getElementById('qw'),ok=document.getElementById('qwOk');let fired=false;const close=()=>{if(qw.hidden)return;qw.hidden=true;document.body.style.overflow='';if(!fired){fired=true;window.__questAccept&&window.__questAccept()}};document.body.style.overflow='hidden';ok.focus({preventScroll:true});ok.addEventListener('click',close);qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!qw.hidden)close()});}
 
 {const PAUSE='<rect x="1" y="0" width="4" height="16" rx="1"/><rect x="9" y="0" width="4" height="16" rx="1"/>',PLAY='<path d="M1 0l13 8-13 8z"/>';
-const el=id=>document.getElementById(id);let pl=null,ready=false,want=true;
+const el=id=>document.getElementById(id);let pl=null,ready=false,want=false;window.__bgmStart=()=>{want=true;if(ready){pl.unMute();pl.setVolume(+el('bgmVol').value);pl.playVideo()}};
 const setUI=on=>{el('bgm').classList.toggle('on',on);el('bgmIc').innerHTML=on?PAUSE:PLAY;el('bgmPlay').setAttribute('aria-label',on?'일시정지':'재생')};
-window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('bgmYT',{videoId:'OyklGmrMyxc',width:1,height:1,playerVars:{autoplay:1,controls:0,playsinline:1,loop:1,playlist:'OyklGmrMyxc'},events:{onReady:e=>{ready=true;e.target.setVolume(+el('bgmVol').value);if(want)e.target.playVideo()},onStateChange:e=>{setUI(e.data===1);if(e.data===0){pl.seekTo(0);pl.playVideo()}}}})};
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('bgmYT',{videoId:'OyklGmrMyxc',width:1,height:1,playerVars:{autoplay:0,controls:0,playsinline:1,loop:1,playlist:'OyklGmrMyxc'},events:{onReady:e=>{ready=true;e.target.setVolume(+el('bgmVol').value);if(want)e.target.playVideo()},onStateChange:e=>{setUI(e.data===1);if(e.data===0){pl.seekTo(0);pl.playVideo()}}}})};
 const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
 const toggle=()=>{if(!ready)return;pl.getPlayerState()===1?pl.pauseVideo():pl.playVideo()};
 el('bgmPlay').addEventListener('click',toggle);el('bgmDisc').addEventListener('click',toggle);
@@ -417,13 +417,11 @@ el('bgmNext').addEventListener('click',()=>ready&&pl.seekTo(Math.min(pl.getCurre
 el('bgmVol').addEventListener('input',e=>{if(ready){pl.unMute();pl.setVolume(+e.target.value)}});
 el('bgmBar').addEventListener('click',e=>{if(!ready)return;const r=e.currentTarget.getBoundingClientRect();pl.seekTo((e.clientX-r.left)/r.width*pl.getDuration(),true)});
 setInterval(()=>{if(ready&&pl.getDuration){const d=pl.getDuration();if(d)el('bgmFill').style.width=(pl.getCurrentTime()/d*100)+'%'}},500);
-const kick=()=>{if(ready&&pl.getPlayerState()!==1)pl.playVideo()};
-document.getElementById('qwOk')?.addEventListener('click',kick);
-addEventListener('pointerdown',function f(){kick();removeEventListener('pointerdown',f)},{once:true});}
+}
 
 {const b=document.getElementById('bgm'),pic=document.querySelector('.pic');const place=()=>{if(innerWidth<=600){b.style.right='12px';return}const r=pic.getBoundingClientRect();const edge=r.right-r.width*24/520;b.style.right=Math.max(12,document.documentElement.clientWidth-edge)+'px'};place();addEventListener('resize',place);}
 
-{const se=new Audio('https://ff14flower.github.io/quest.mp3');se.preload='auto';se.volume=0.5;document.getElementById('qwOk')?.addEventListener('click',()=>{try{se.currentTime=0;const p=se.play();if(p)p.catch(()=>{})}catch(e){}});}
+{const se=new Audio('https://ff14flower.github.io/quest.mp3');se.preload='auto';se.volume=0.5;let done=false;const bgm=()=>{if(done)return;done=true;window.__bgmStart&&window.__bgmStart()};window.__questAccept=()=>{try{se.currentTime=0;se.addEventListener('ended',bgm,{once:true});const p=se.play();if(p)p.catch(bgm);setTimeout(bgm,7000)}catch(e){bgm()}};}
 </script>
 </body>
 </html>
