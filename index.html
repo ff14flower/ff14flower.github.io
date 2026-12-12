@@ -107,7 +107,7 @@ a{color:var(--bd)}
 <h3 style="font-size:24px">모금 현황</h3>
 <p class="num jua" style="font-size:22px"><span id="raised">0원</span> / 800,000원</p>
 <div class="bar"><i id="fill"></i></div>
-<p style="grid-column:1/-1;color:var(--sub);font-size:14px">모금 기간 동안 주 1회 업데이트해요. <span id="asof">2026.12.12 기준</span></p>
+<p style="grid-column:1/-1;color:var(--sub);font-size:14px">입금 확인된 금액 기준으로 매주 일요일 밤 자동 업데이트돼요. <span id="asof"></span></p>
 </div></section>
 
 <style>
@@ -378,8 +378,9 @@ a{color:var(--bd)}
 {
 const RAISED=0, GOAL=800000, ACC='3333392151762';
 const won=n=>n.toLocaleString('ko-KR')+'원';
-document.getElementById('raised').textContent=won(RAISED);
-document.getElementById('fill').style.width=Math.min(100,RAISED/GOAL*100)+'%';
+const setRaised=(v,d)=>{const pct=Math.min(100,v/GOAL*100);document.getElementById('raised').textContent=won(v)+' ('+Math.round(v/GOAL*100)+'%)';document.getElementById('fill').style.width=pct+'%';if(d)document.getElementById('asof').textContent=d+' 기준'};
+setRaised(RAISED,'');
+fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vS-B5rJOJCL1yVSlFNONVi0rszCGmKB3cVFDB2Ov3ueMhsiOGDOjXgfnBWdxbZI26hsNGTOWTR6qIa9/pub?gid=104457982&single=true&output=csv&t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const row=t.trim().split(/\r?\n/)[1];if(!row)return;const c=row.split(',');const v=parseInt(String(c[0]).replace(/[^\d]/g,''),10);if(!isNaN(v))setRaised(v,String(c[2]||'').replace(/"/g,'').trim())}).catch(()=>{});
 
 const budget=[['오브제 화환','꽃집 제작 · 확정',600000,'var(--blue)'],['폼보드 패널','약 70 × 105cm · 10mm',60000,'var(--sky)'],['명단 책자','A5 중철제본',40000,'var(--yl)'],['예비비','목표액과 예상 비용 중간값의 차액',100000,'var(--pk)'],['일러스트','두 작가님 무상 협력',0,'var(--line)']];
 document.getElementById('rows').innerHTML=budget.map(([a,b,v,c])=>`<div class="row"><div class="lab"><b>${a}</b><small>${b}</small></div><div class="track"><i style="width:${Math.max(v/GOAL*100,v?2:0)}%;background:${c}"></i></div><div class="v num">${a==='명단 책자'?'30,000~50,000원':a==='예비비'?'약 '+won(v):won(v)}</div></div>`).join('');
