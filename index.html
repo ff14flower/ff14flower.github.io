@@ -422,6 +422,8 @@ document.getElementById('qwOk')?.addEventListener('click',kick);
 addEventListener('pointerdown',function f(){kick();removeEventListener('pointerdown',f)},{once:true});}
 
 {const b=document.getElementById('bgm'),pic=document.querySelector('.pic');const place=()=>{if(innerWidth<=600){b.style.right='12px';return}const r=pic.getBoundingClientRect();const edge=r.right-r.width*24/520;b.style.right=Math.max(12,document.documentElement.clientWidth-edge)+'px'};place();addEventListener('resize',place);}
+
+{const se=new Audio('https://ff14flower.github.io/quest.mp3');se.preload='auto';se.volume=0.5;document.getElementById('qwOk')?.addEventListener('click',()=>{try{se.currentTime=0;const p=se.play();if(p)p.catch(()=>{})}catch(e){}});}
 </script>
 </body>
 </html>
