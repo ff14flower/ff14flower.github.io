@@ -264,6 +264,57 @@ a{color:var(--bd)}
 <p style="margin-top:14px;font-size:14px;opacity:.85">궁금한 점은 질문 폼으로 남겨 주세요</p>
 </div></footer>
 
+<style>
+.qov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(10,14,32,.62);backdrop-filter:blur(3px)}
+.qov[hidden]{display:none}
+.qbox{position:relative;width:min(440px,100%);max-height:calc(100svh - 32px);display:flex;flex-direction:column;animation:qin .25s ease-out}
+@keyframes qin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.qframe{position:relative;padding:9px;border-radius:16px;background:linear-gradient(135deg,#6e4e1e,#e8cf8a 22%,#9b7432 45%,#f3e2a8 68%,#7a5a24 88%,#c8a36d);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 1px #4a3312;min-height:0;display:flex}
+.qin{position:relative;flex:1;min-height:0;overflow:auto;background:linear-gradient(#f3f0ea,#e9e4db);border-radius:9px;box-shadow:inset 0 0 0 1px #b89a5f,inset 0 0 18px rgba(120,90,40,.18);color:#2b2620;font-family:'Gowun Dodum','Noto Sans KR',sans-serif}
+.qorn{position:absolute;width:46px;height:46px;pointer-events:none;z-index:2}
+.qorn.tl{left:-4px;top:-4px}.qorn.tr{right:-4px;top:-4px;transform:scaleX(-1)}.qorn.bl{left:-4px;bottom:-4px;transform:scaleY(-1)}.qorn.br{right:-4px;bottom:-4px;transform:scale(-1)}
+.qbadge{position:absolute;left:50%;top:-30px;width:46px;height:58px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.qhead{display:grid;grid-template-columns:auto minmax(0,1fr) 52px;align-items:center;gap:8px;padding:20px 16px 12px;border-bottom:1px solid #c9bda6}
+.qlv{width:52px;height:52px;border-radius:50%;background:#2b2b2b;color:#fff;display:grid;place-items:center;font:17px/1 'Jua',sans-serif;box-shadow:inset 0 0 0 2px #555}
+.qlv small{font-size:11px;opacity:.8}
+.qhead h2{margin:0;text-align:center;font:24px/1.25 'Jua',sans-serif;color:#2b2620;font-weight:400;text-wrap:balance}
+.qban{display:block;width:calc(100% - 28px);margin:12px 14px 0;border-radius:4px;box-shadow:0 0 0 1px #8c7a5c}
+.qsec{padding:12px 18px 2px}
+.qt{display:flex;align-items:center;gap:7px;font:18px 'Jua',sans-serif;color:#3a342b;text-shadow:0 1px 0 #fff}
+.qt i{width:24px;height:24px;border-radius:50%;background:#3a3631;color:#fff;display:grid;place-items:center;font:13px/1 'Jua',sans-serif;font-style:normal;box-shadow:inset 0 0 0 2px #6b655d}
+.qrw{margin:8px 4px 2px 28px;padding:10px 16px;border-radius:5px;background:linear-gradient(#9a9a9a,#7c7c7c);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.5);font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px #6a6a6a;display:grid;gap:4px}
+.qrw span::before{content:'◆';color:#f3e2a8;margin-right:7px;font-size:11px}
+.qp{margin:6px 4px 0 28px;font-size:15px;line-height:1.6}
+.qfoot{position:relative;display:flex;justify-content:center;padding:14px 16px 16px;margin-top:10px;border-top:1px solid #c9bda6}
+.qbtn{min-width:150px;min-height:44px;border:0;border-radius:999px;background:linear-gradient(#5a5a5a,#2a2a2a 55%,#1a1a1a);color:#f4efe4;font:18px 'Jua',sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 2px #8b7442,0 3px 6px rgba(0,0,0,.35);cursor:pointer}
+.qbtn:hover{background:linear-gradient(#6a6a6a,#333 55%,#222)}.qbtn:focus-visible{outline:3px solid #f8c058;outline-offset:3px}
+.qrh{position:absolute;right:16px;bottom:18px;width:16px;height:22px;animation:qbo .4s alternate infinite ease-in}
+@keyframes qbo{to{transform:translateY(3px)}}
+@media(max-width:420px){.qhead h2{font-size:20px}.qlv{width:44px;height:44px;font-size:15px}.qhead{grid-template-columns:auto minmax(0,1fr) 44px}}
+</style>
+<div class="qov" id="quest" role="dialog" aria-modal="true" aria-labelledby="qtitle">
+<div class="qbox">
+<svg class="qbadge" viewBox="0 0 10 13" aria-hidden="true"><path d="M 8.51 0.49 C 8.38 0.64 8.245 0.775 8.21 0.79 C 8.17 0.805 8.04 0.78 7.92 0.735 L 7.7 0.65 L 7.5 0.83 C 7.235 1.07 7.04 1.11 6.81 0.975 C 6.545 0.815 6.605 0.78 6.04 1.41 C 5.675 1.82 5.54 1.875 5.19 1.745 C 4.715 1.57 4.66 1.595 4.52 2.08 C 4.425 2.41 4.22 2.67 3.965 2.79 C 3.825 2.86 3.755 2.865 3.59 2.82 C 3.33 2.75 3.28 2.59 3.435 2.32 C 3.58 2.06 3.57 2.005 3.34 1.85 C 3.23 1.78 3.105 1.665 3.06 1.595 C 3.015 1.525 2.95 1.47 2.91 1.47 C 2.87 1.47 2.76 1.635 2.66 1.83 C 2.405 2.34 2.275 2.47 2.005 2.47 C 1.72 2.47 1.725 2.545 2.035 2.89 C 2.32 3.205 2.4 3.46 2.28 3.665 C 2.21 3.795 2.185 3.8 1.925 3.74 C 1.8 3.71 1.755 3.735 1.555 3.965 C 1.295 4.265 1.19 4.28 0.865 4.09 C 0.74 4.02 0.62 3.975 0.59 3.995 C 0.565 4.01 0.54 4.145 0.54 4.29 C 0.54 4.585 0.62 4.7 0.795 4.655 C 0.915 4.62 1.09 4.775 1.09 4.915 C 1.09 5.065 0.85 5.32 0.71 5.32 C 0.53 5.32 0.555 5.475 0.78 5.735 C 1.335 6.375 1.11 7.45 0.4 7.565 C 0.1 7.615 0.095 7.71 0.385 8.105 C 0.55 8.335 0.695 8.48 0.8 8.52 C 1.05 8.62 1.335 8.915 1.37 9.11 C 1.415 9.345 1.31 9.675 1.15 9.805 C 0.95 9.975 1.06 10.04 1.55 10.05 C 1.78 10.055 2.055 10.085 2.165 10.12 C 2.585 10.245 3.07 10.7 3.135 11.035 C 3.18 11.245 3.315 11.265 3.565 11.09 C 3.685 11.01 3.855 10.945 3.99 10.935 C 4.185 10.915 4.235 10.93 4.39 11.065 C 4.7 11.35 4.91 11.32 5.09 10.97 C 5.22 10.72 5.365 10.62 5.615 10.62 C 5.84 10.62 5.95 10.685 6.3 11.005 C 6.48 11.17 6.575 11.22 6.705 11.22 C 6.895 11.22 7.04 11.095 7.04 10.925 C 7.04 10.79 7.44 10.355 7.715 10.195 C 7.825 10.13 8.01 10.06 8.13 10.04 C 8.245 10.02 8.355 9.985 8.37 9.96 C 8.385 9.935 8.36 9.81 8.31 9.675 C 8.26 9.53 8.24 9.38 8.26 9.305 C 8.31 9.09 8.575 8.825 8.77 8.79 C 8.87 8.77 8.98 8.705 9.03 8.635 C 9.255 8.315 9.395 8.185 9.87 7.865 C 10.15 7.68 10.4 7.5 10.415 7.47 C 10.435 7.435 10.405 7.365 10.35 7.305 C 10.295 7.245 10.24 7.15 10.23 7.095 C 10.2 6.915 10.055 6.955 9.895 7.19 C 9.81 7.315 9.69 7.45 9.63 7.495 C 9.395 7.655 9.08 7.54 8.84 7.21 C 8.595 6.875 8.635 6.5 8.985 5.93 C 9.065 5.8 9.145 5.635 9.165 5.56 C 9.195 5.45 9.175 5.42 9.06 5.36 C 8.865 5.265 8.865 5.205 9.045 5.02 L 9.205 4.86 L 9.075 4.755 C 8.835 4.55 8.725 4.185 8.84 3.97 C 8.865 3.92 9.005 3.805 9.15 3.72 C 9.485 3.515 9.51 3.47 9.38 3.335 C 9.28 3.23 9.28 3.22 9.365 3.045 C 9.41 2.945 9.435 2.85 9.425 2.835 C 9.355 2.77 9.19 2.895 9.085 3.095 C 9.02 3.22 8.925 3.335 8.875 3.35 C 8.83 3.365 8.695 3.33 8.575 3.27 C 8.265 3.115 7.95 3.145 7.84 3.34 C 7.73 3.54 7.615 3.61 7.505 3.54 C 7.375 3.465 7.24 3.175 7.24 2.98 C 7.24 2.895 7.225 2.82 7.21 2.82 C 7.19 2.82 7.105 2.885 7.01 2.965 C 6.8 3.155 6.48 3.21 6.225 3.105 C 5.785 2.92 5.77 2.185 6.2 2.1 C 6.265 2.09 6.495 2.045 6.715 2 C 6.935 1.955 7.325 1.92 7.575 1.92 L 8.035 1.92 L 8.435 1.36 C 8.83 0.81 8.955 0.51 8.87 0.295 C 8.825 0.17 8.755 0.205 8.51 0.49 Z" style="fill:#C8A36D;stroke:#694B25;stroke-width:0.3"/><circle r="3.2" cx="4.9" cy="6.7" fill="#47546C"/><text x="4.9" y="8.1" text-anchor="middle" font-size="4.2" font-weight="700" fill="#FFFBC3" font-family="sans-serif">!</text></svg>
+<div class="qframe">
+<svg class="qorn tl" viewBox="0 0 46 46" aria-hidden="true"><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="#4a3312" stroke-width="5"/><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="#f3e2a8" stroke-width="2"/><path d="M10 30q0-14 12-16q-8 6-6 14q4-8 12-8q-10 4-10 14z" fill="#c8a36d" stroke="#4a3312" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="#e8cf8a" stroke="#4a3312" stroke-width="1.2"/></svg>
+<svg class="qorn tr" viewBox="0 0 46 46" aria-hidden="true"><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="#4a3312" stroke-width="5"/><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="#f3e2a8" stroke-width="2"/><path d="M10 30q0-14 12-16q-8 6-6 14q4-8 12-8q-10 4-10 14z" fill="#c8a36d" stroke="#4a3312" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="#e8cf8a" stroke="#4a3312" stroke-width="1.2"/></svg>
+<svg class="qorn bl" viewBox="0 0 46 46" aria-hidden="true"><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="#4a3312" stroke-width="5"/><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="#f3e2a8" stroke-width="2"/><path d="M10 30q0-14 12-16q-8 6-6 14q4-8 12-8q-10 4-10 14z" fill="#c8a36d" stroke="#4a3312" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="#e8cf8a" stroke="#4a3312" stroke-width="1.2"/></svg>
+<svg class="qorn br" viewBox="0 0 46 46" aria-hidden="true"><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="#4a3312" stroke-width="5"/><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="#f3e2a8" stroke-width="2"/><path d="M10 30q0-14 12-16q-8 6-6 14q4-8 12-8q-10 4-10 14z" fill="#c8a36d" stroke="#4a3312" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="#e8cf8a" stroke="#4a3312" stroke-width="1.2"/></svg>
+<div class="qin">
+<div class="qhead"><div class="qlv"><span><small>Lv</small> 80</span></div><h2 id="qtitle">모험가의 가장 든든한 파트너에게</h2><span></span></div>
+<svg class="qban" viewBox="0 0 400 130" role="img" aria-label="어머니 크리스탈과 테마 컬러 꽃 장식">
+<defs><linearGradient id="qsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a48c0"/><stop offset="1" stop-color="#7d97ff"/></linearGradient><radialGradient id="qglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e4f6fd" stop-opacity=".9"/><stop offset="1" stop-color="#e4f6fd" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="130" fill="url(#qsky)"/><circle cx="200" cy="66" r="70" fill="url(#qglow)"/>
+<g id="qfl"></g>
+<polygon points="200,14 176,66 200,76" fill="#e4f6fd"/><polygon points="200,14 200,76 224,66" fill="#a0e0f8"/><polygon points="176,66 200,76 200,120" fill="#8fa6ff"/><polygon points="200,76 224,66 200,120" fill="#4068f8"/><polygon points="200,14 176,66 200,120 224,66" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
+<div class="qsec"><div class="qt"><i>◇</i>보상</div><div class="qrw"><span>참여 모험가 명단 책자에 이름 등재</span><span>운영진께 마음을 전하는 뿌듯함</span></div></div>
+<div class="qsec"><div class="qt"><i>≡</i>개요</div><p class="qp">주최자는 모험가에게 2027 FF14 한국 팬페스티벌에 보낼 축하 화환 모금에 힘을 보태 달라고 부탁하려는 듯하다.</p></div>
+<div class="qsec"><div class="qt"><i>!</i>할 일</div><p class="qp">· 12.12 ~ 1.17 사이 1천 원 이상 입금하기<br>· 참여 폼 작성하기</p></div>
+<div class="qfoot"><button class="qbtn" type="button" id="qok">수락</button>
+<svg class="qrh" viewBox="0 0 5 6.5" aria-hidden="true"><path d="M 2.7 0.8 L 3.7 2.05 C 3.92 2.3 3.92 2.62 3.7 3.07 L 2.65 5.4 Q 2.4 6 2.15 5.4 L 1.1 3.07 C 0.88 2.62 0.88 2.3 1.1 2.05 L 2.1 0.8 Q 2.4 0.45 2.7 0.8 Z" style="fill:#CDA24A;stroke:#755C29;stroke-width:0.3"/><path d="M 1.64 1.577 L 2.1 1 Q 2.4 0.65 2.7 1 L 3.16 1.577 L 2.5944 2.2 Q 2.4 2.4 2.2056 2.2 L 1.64 1.577 Z" style="fill:#DFC89F"/></svg></div>
+</div></div></div></div>
+
 <script>
 {
 const RAISED=0, GOAL=800000, ACC='3333392151762';
@@ -295,6 +346,14 @@ const star=(x,y,z,c)=>`<path d="M${x} ${y-z}Q${x} ${y} ${x+z} ${y}Q${x} ${y} ${x
 g+=star(160,150,24,'#f8c058')+star(372,196,18,'#f878a0')+star(170,350,14,'#f878a0')+star(360,340,22,'#f8c058');
 document.getElementById('art').innerHTML=g;
 }
+
+{const qv=document.getElementById('quest'),ok=document.getElementById('qok');
+const fl=document.getElementById('qfl');const C=['#f878a0','#f8c058','#a0e0f8','#ffffff','#4068f8'];let h='';
+[[30,100,22],[70,118,16],[18,60,14],[110,112,18],[370,100,22],[330,118,16],[382,58,14],[290,112,18],[60,30,6],[340,28,7],[130,40,5],[270,44,5]].forEach(([x,y,r],i)=>{const c=C[i%5];h+=r>8?`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="rgba(0,0,0,.15)"/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="rgba(0,0,0,.12)"/><circle cx="${x-r*.35}" cy="${y-r*.4}" r="${r*.18}" fill="#fff" opacity=".8"/>`:`<path d="M${x} ${y-r*2}Q${x} ${y} ${x+r*2} ${y}Q${x} ${y} ${x} ${y+r*2}Q${x} ${y} ${x-r*2} ${y}Q${x} ${y} ${x} ${y-r*2}Z" fill="#f8c058"/>`});fl.innerHTML=h;
+const close=()=>{qv.hidden=true;document.body.style.overflow=''};
+document.body.style.overflow='hidden';ok.focus({preventScroll:true});
+ok.addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!qv.hidden)close()});}
 </script>
 </body>
 </html>
