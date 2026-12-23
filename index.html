@@ -54,7 +54,7 @@ a{color:var(--bd)}
 .nav a:hover{background:var(--skyf)}
 </style>
 <nav class="nav" aria-label="섹션"><div class="wrap">
-<a href="#about">화환 소개</a><a href="#join">참여 방법</a><a href="#budget">예산</a><a href="#schedule">일정</a><a href="#settle">정산</a>
+<a href="#about">화환 소개</a><a href="#join">참여 방법</a><a href="#budget">예산</a><a href="#schedule">일정</a><a href="#settle">정산</a><a href="#names">참여 모험가</a><a href="#receipt">영수증</a>
 </div></nav>
 
 <style>
@@ -254,6 +254,61 @@ a{color:var(--bd)}
 <p style="margin-top:12px;color:var(--sub);font-size:14px">정산 공지에는 항목별 지출액, 총모금액, 잔액을 적고 개인별 입금액은 적지 않습니다.</p>
 </div></section>
 
+<style>
+.nm-grid{margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nm-grid li{list-style:none;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:7px 15px;font-size:15px;line-height:1.3}
+.nm-meta{margin-top:10px;color:var(--sub);font-size:14px}
+.rc-wrap{margin-top:22px;display:flex;justify-content:center}
+.rc{width:min(420px,100%);background:#fff;color:#2a2f45;padding:30px 26px 34px;font-family:ui-monospace,'D2Coding','Noto Sans Mono',Menlo,Consolas,monospace;font-size:14.5px;box-shadow:0 10px 30px rgba(30,40,80,.10);position:relative;
+  -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 0 0/18px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 100%/18px 51% repeat-x;
+  mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 0 0/18px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 100%/18px 51% repeat-x}
+.rc h3{text-align:center;font-size:22px;letter-spacing:.04em;font-family:inherit}
+.rc .sub{text-align:center;font-size:12.5px;color:#6b7190;margin-top:6px;line-height:1.6}
+.rc hr{border:0;border-top:2px dashed #c9cfe3;margin:14px 0}
+.rc .hd,.rc .ln{display:grid;grid-template-columns:3ch 6ch 1fr;gap:10px;align-items:baseline}
+.rc .hd{font-size:12.5px;color:#6b7190}
+.rc .hd span:last-child,.rc .ln b{text-align:right}
+.rc .ln{padding:3px 0}.rc .ln span:first-child{color:#9aa0bb}
+.rc .ln b{font-weight:600;font-variant-numeric:tabular-nums}
+.rc-list{max-height:520px;overflow:auto;padding-right:4px;scrollbar-width:thin}
+.rc .tot{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.rc .tot strong{font-size:24px;color:var(--bd);font-variant-numeric:tabular-nums}
+.rc .cnt{display:flex;justify-content:space-between;color:#6b7190;font-size:13px;margin-top:6px}
+.rc .thx{text-align:center;margin-top:16px;font-size:13px;color:#6b7190}
+</style>
+<section class="band" id="names"><div class="wrap">
+<h2>참여 모험가</h2>
+<p style="margin-top:10px">명단 책자에 들어갈 이름입니다. 입금이 확인된 분들의 이름을 적어 주신 그대로, 가나다순으로 정리했습니다.</p>
+<p class="nm-meta"><span id="nmCount"></span> · <span id="nmAsof"></span></p>
+<ul class="nm-grid" id="nmList"></ul>
+</div></section>
+<section class="band" id="receipt" style="background:var(--skyf)"><div class="wrap">
+<h2>영수증</h2>
+<p style="margin-top:10px">입금이 확인된 금액을 날짜순으로 정리했습니다. 이름과 계좌 정보는 적지 않습니다.</p>
+<div class="rc-wrap"><div class="rc" role="table" aria-label="입금 내역 영수증">
+<h3>RECEIPT</h3>
+<p class="sub">2027 FF14 한국 팬페스티벌 축하 화환 모금<br><span id="rcAsof"></span></p>
+<hr>
+<div class="hd" role="row"><span>No</span><span>날짜</span><span>금액</span></div>
+<hr>
+<div class="rc-list" id="rcList" tabindex="0"></div>
+<hr>
+<div class="tot"><span>총액</span><strong id="rcTotal"></strong></div>
+<div class="cnt"><span>입금 건수</span><span id="rcCount"></span></div>
+<hr>
+<p class="thx">함께해 주신 모든 모험가 분들께 감사드립니다</p>
+</div></div>
+</div></section>
+<script>
+{const D={"names": ["거리유지@펜리르", "그란데니아@초코보", "글래시스@카벙클", "까까흐큐전문장인", "까느보나라소스@모그리", "나르르@모그리", "나순@초코보", "낡고지친하늘다람쥐@모그리", "남중휴1번헤어많관부", "넝담곰@카벙클", "다크문@초코보", "디아보루스@초코보", "딥던전@모그리", "라니'@카벙클", "라뮤르", "루시스챌름@초코보", "리타로우@초코보", "마따마오@카벙클", "마르타흐@톤베리", "마릴링@톤베리", "마토@모그리", "모그리동아리 모모모 회장", "물거품@모그리", "발트뤼센@모그리", "밤손@모그리", "뱌나@톤베리", "봄햇살토끼@펜리르", "빙구방구뿡빵뿡@톤베리", "삼도천'@톤베리", "새벽그늘@모그리", "샤피@모그리", "성망@카벙클", "세시이든@모그리", "셰르리시안@톤베리", "소니투스@초코", "솜이먹고싶어@펜리르", "쉴리땅@초코보", "쑥개떡@초코보", "아렌시아'@초코보", "아보카도공룡@톤베리", "아씨엔 파가니니엘", "아우라여아우라@카벙클", "안젤로@펜리르", "알바맨@펜리르", "애플티니@카벙클", "어둠의다크@모그리", "에기르@초코보", "에끌레어@카벙클", "에리사@모그리", "에어본@초코보", "엔트워프@카벙클", "여름여울농장알바생@초코보", "오직 맹우를 위하여", "와우와@초코보", "요령@모그리", "운동권미소녀아저씨@톤베리", "육회비빔밥@초코보", "윤검@모그리", "이걸살려@펜리르", "이래@초코보", "이르지즈@톤베리", "이스틴@펜리르", "이예승@초코보", "이용자@카벙클", "이자나@카벙클", "익명의 파다니엘", "인니@카벙클", "전방에고라니발사@카벙클", "제또@초코보", "죠타로'쿠죠@카벙클", "지상의별@톤베리", "진도사기보면짖는개@초코보", "차나무@톤베리", "최무영@카벙클", "카르멘티스@모그리", "카벙클@용발콩", "카이리아@초코보", "캐드@카벙클", "코코갱@카벙클", "탸‘@펜리르", "터진반숙@톤베리", "톄온@톤베리", "펜리르@왹려'", "햬담@펜리르", "휘건@톤베리", "lotis", "ZER'0_리니니"], "receipt": [["12.11", 10000], ["12.12", 10000], ["12.12", 1000], ["12.12", 5000], ["12.12", 1004], ["12.12", 10000], ["12.12", 10000], ["12.12", 30000], ["12.12", 5000], ["12.12", 10000], ["12.12", 4000], ["12.12", 6000], ["12.12", 30000], ["12.12", 1000], ["12.12", 30000], ["12.12", 1000], ["12.12", 10000], ["12.12", 1000], ["12.12", 5000], ["12.12", 10000], ["12.12", 3000], ["12.12", 5000], ["12.12", 10000], ["12.12", 30000], ["12.12", 50000], ["12.12", 10000], ["12.12", 10000], ["12.12", 10000], ["12.12", 5000], ["12.12", 2308], ["12.12", 5000], ["12.12", 10000], ["12.12", 7777], ["12.12", 5000], ["12.12", 5000], ["12.12", 50000], ["12.12", 5000], ["12.12", 3000], ["12.12", 3000], ["12.12", 10000], ["12.12", 1000], ["12.12", 5000], ["12.12", 2000], ["12.12", 3000], ["12.12", 5000], ["12.12", 5000], ["12.12", 30000], ["12.12", 5000], ["12.12", 5000], ["12.12", 2000], ["12.12", 15000], ["12.12", 10000], ["12.12", 10000], ["12.12", 5000], ["12.12", 50000], ["12.12", 30000], ["12.13", 10000], ["12.13", 10000], ["12.13", 14000], ["12.13", 30000], ["12.13", 2000], ["12.13", 2027], ["12.13", 10000], ["12.13", 20000], ["12.13", 10000], ["12.13", 20000], ["12.13", 10000], ["12.13", 1414], ["12.13", 25000], ["12.13", 5000], ["12.13", 1000], ["12.13", 10000], ["12.13", 10000], ["12.13", 20000], ["12.13", 10000], ["12.13", 10000], ["12.13", 10000], ["12.14", 19800], ["12.14", 5000], ["12.14", 1000], ["12.14", 10000], ["12.14", 10000], ["12.14", 1000], ["12.18", 5000], ["12.18", 20000], ["12.21", 1000], ["12.23", 10000]]},ASOF='2026.12.23';
+const ul=document.getElementById('nmList');D.names.forEach(n=>{const li=document.createElement('li');li.textContent=n;ul.appendChild(li)});
+document.getElementById('nmCount').textContent='총 '+D.names.length+'명';document.getElementById('nmAsof').textContent=ASOF+' 기준';
+const L=document.getElementById('rcList');let tot=0;D.receipt.forEach(([d,a],i)=>{tot+=a;const r=document.createElement('div');r.className='ln';r.setAttribute('role','row');
+ [String(i+1).padStart(2,'0'),d].forEach(t=>{const s=document.createElement('span');s.textContent=t;r.appendChild(s)});const b=document.createElement('b');b.textContent=a.toLocaleString('ko-KR')+'원';r.appendChild(b);L.appendChild(r)});
+document.getElementById('rcTotal').textContent=tot.toLocaleString('ko-KR')+'원';document.getElementById('rcCount').textContent=D.receipt.length+'건';
+document.getElementById('rcAsof').textContent=ASOF+' 기준';}
+</script>
+
 
 <style>
 .foot{background:var(--blue);color:#fff;text-align:center;border-radius:48px 48px 0 0}
@@ -346,37 +401,6 @@ a{color:var(--bd)}
  <div class="qw-act"><button class="qw-ok" id="qwOk" type="button" style="border:0;cursor:pointer">수락</button><label class="qw-skip"><input type="checkbox" id="qwSkip"> 오늘은 그만보기</label></div>
 </div></div>
 
-<style>
-.bgm{position:fixed;top:10px;right:12px;z-index:60;display:flex;align-items:center;gap:10px;width:250px;padding:6px 0;color:var(--blue);font-family:'Noto Sans KR',sans-serif}
-.bgm-disc{flex:none;width:15px;height:22px;border:0;padding:0;background:none;cursor:pointer}.bgm-disc svg{display:block;width:100%;height:100%}
-.bgm.on .bgm-disc{animation:bgmbob 1.6s ease-in-out infinite}
-@keyframes bgmbob{50%{transform:translateY(-3px)}}
-.bgm-r{flex:1;display:flex;flex-direction:column;gap:5px}
-.bgm-bar{position:relative;height:3px;border-radius:2px;background:var(--skyf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sky) 60%,transparent);cursor:pointer}
-.bgm-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--blue)}
-.bgm-bar i::after{content:'';position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
-.bgm-c{display:flex;align-items:center;gap:6px}
-.bgm-c button{border:0;background:none;padding:2px;color:var(--blue);cursor:pointer;display:grid;place-items:center;min-width:26px;min-height:26px}
-.bgm-c button:focus-visible,.bgm-disc:focus-visible{outline:2px solid #4068f8;outline-offset:2px}
-.bgm-c svg{display:block;fill:var(--blue)}
-.bgm-v{margin-left:auto;display:flex;align-items:center;gap:4px}
-.bgm-v input{width:50px;accent-color:#4068f8;height:14px}
-.bgm-yt{position:fixed;width:1px;height:1px;left:-9999px;top:0;opacity:0;pointer-events:none}
-@media(max-width:600px){.bgm{width:auto;padding:6px;gap:6px}.bgm-r{flex:none}.bgm-bar,.bgm-v,.bgm-c .sk{display:none}.bgm-disc{width:12px;height:18px}.bgm{padding:6px 8px;border-radius:14px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}.nav .wrap{padding-right:96px}}
-@media (prefers-reduced-motion:reduce){.bgm.on .bgm-disc{animation:none}}
-</style>
-<div class="bgm" id="bgm" aria-label="배경음악">
-<button class="bgm-disc" id="bgmDisc" type="button" aria-label="재생/일시정지"><svg viewBox="196 92 128 318" aria-hidden="true"><polygon points="260,92 196,236 260,262" fill="#e4f6fd"/><polygon points="260,92 260,262 324,236" fill="#a0e0f8"/><polygon points="196,236 260,262 260,410" fill="#8fa6ff"/><polygon points="260,262 324,236 260,410" fill="#4068f8"/><polygon points="260,92 196,236 260,410 324,236" fill="none" stroke="#2a48c0" stroke-width="10" stroke-linejoin="round"/></svg></button>
-<div class="bgm-r">
-<div class="bgm-bar" id="bgmBar" aria-hidden="true"><i id="bgmFill"></i></div>
-<div class="bgm-c">
-<button class="sk" type="button" id="bgmPrev" aria-label="처음으로"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M9 0v12L0 6zM18 0v12L9 6z"/></svg></button>
-<button type="button" id="bgmPlay" aria-label="재생"><svg id="bgmIc" width="14" height="16" viewBox="0 0 14 16"><path d="M1 0l13 8-13 8z"/></svg></button>
-<button class="sk" type="button" id="bgmNext" aria-label="15초 앞으로"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 0l9 6-9 6zM9 0l9 6-9 6z"/></svg></button>
-<span class="bgm-v"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 4h3l4-3v10L3 8H0z"/><path d="M10 3q2 3 0 6M12.5 1.5q3.5 4.5 0 9" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><input id="bgmVol" type="range" min="0" max="100" value="25" aria-label="볼륨"></span>
-</div></div>
-<div class="bgm-yt"><div id="bgmYT"></div></div>
-</div>
 
 <script>
 {
@@ -435,25 +459,11 @@ document.getElementById('art').innerHTML=g;
 }
 
 {const qw=document.getElementById('qw'),ok=document.getElementById('qwOk');const today=new Date().toLocaleDateString('sv');let skipped=false;try{skipped=localStorage.getItem('qwSkip')===today}catch(e){}
-let fired=false;const close=()=>{if(qw.hidden)return;try{if(document.getElementById('qwSkip').checked)localStorage.setItem('qwSkip',today)}catch(e){}qw.hidden=true;document.body.style.overflow='';if(!fired){fired=true;window.__questAccept&&window.__questAccept()}};if(skipped){qw.hidden=true;addEventListener('pointerdown',()=>{window.__bgmStart&&window.__bgmStart()},{once:true})}else{document.body.style.overflow='hidden';ok.focus({preventScroll:true})}ok.addEventListener('click',close);qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!qw.hidden)close()});}
+let fired=false;const close=()=>{if(qw.hidden)return;try{if(document.getElementById('qwSkip').checked)localStorage.setItem('qwSkip',today)}catch(e){}qw.hidden=true;document.body.style.overflow='';if(!fired){fired=true;window.__questAccept&&window.__questAccept()}};if(skipped){qw.hidden=true}else{document.body.style.overflow='hidden';ok.focus({preventScroll:true})}ok.addEventListener('click',close);qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!qw.hidden)close()});}
 
-{const PAUSE='<rect x="1" y="0" width="4" height="16" rx="1"/><rect x="9" y="0" width="4" height="16" rx="1"/>',PLAY='<path d="M1 0l13 8-13 8z"/>';
-const el=id=>document.getElementById(id);let pl=null,ready=false,want=false;window.__bgmStart=()=>{want=true;if(ready){pl.unMute();pl.setVolume(+el('bgmVol').value);pl.playVideo()}};
-const setUI=on=>{el('bgm').classList.toggle('on',on);el('bgmIc').innerHTML=on?PAUSE:PLAY;el('bgmPlay').setAttribute('aria-label',on?'일시정지':'재생')};
-window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('bgmYT',{videoId:'OyklGmrMyxc',width:1,height:1,playerVars:{autoplay:0,controls:0,playsinline:1,loop:1,playlist:'OyklGmrMyxc'},events:{onReady:e=>{ready=true;e.target.setVolume(+el('bgmVol').value);if(want)e.target.playVideo()},onStateChange:e=>{setUI(e.data===1);if(e.data===0&&want){pl.seekTo(0,true);pl.playVideo()}}}})};
-const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
-const toggle=()=>{if(!ready)return;if(pl.getPlayerState()===1){want=false;pl.pauseVideo()}else{want=true;pl.playVideo()}};
-el('bgmPlay').addEventListener('click',toggle);el('bgmDisc').addEventListener('click',toggle);
-el('bgmPrev').addEventListener('click',()=>ready&&pl.seekTo(0,true));
-el('bgmNext').addEventListener('click',()=>ready&&pl.seekTo(Math.min(pl.getCurrentTime()+15,pl.getDuration()-1),true));
-el('bgmVol').addEventListener('input',e=>{if(ready){pl.unMute();pl.setVolume(+e.target.value)}});
-el('bgmBar').addEventListener('click',e=>{if(!ready)return;const r=e.currentTarget.getBoundingClientRect();pl.seekTo((e.clientX-r.left)/r.width*pl.getDuration(),true)});
-setInterval(()=>{if(ready&&pl.getDuration){const d=pl.getDuration(),t=pl.getCurrentTime();if(d){el('bgmFill').style.width=(t/d*100)+'%';if(want&&pl.getPlayerState()===1&&t>=d-0.6){pl.seekTo(0,true)}}}},500);
-}
 
-{const b=document.getElementById('bgm'),pic=document.querySelector('.pic');const place=()=>{if(innerWidth<=600){b.style.right='12px';return}const r=pic.getBoundingClientRect();const edge=r.right-r.width*24/520;b.style.right=Math.max(12,document.documentElement.clientWidth-edge)+'px'};place();addEventListener('resize',place);}
 
-{const se=new Audio('https://ff14flower.github.io/quest.mp3');se.preload='auto';se.volume=0.5;let done=false;const bgm=()=>{if(done)return;done=true;window.__bgmStart&&window.__bgmStart()};window.__questAccept=()=>{try{se.currentTime=0;se.addEventListener('ended',bgm,{once:true});const p=se.play();if(p)p.catch(bgm);setTimeout(bgm,7000)}catch(e){bgm()}};}
+{const se=new Audio('https://ff14flower.github.io/quest.mp3');se.preload='auto';se.volume=0.5;window.__questAccept=()=>{try{se.currentTime=0;const p=se.play();if(p)p.catch(()=>{})}catch(e){}};}
 </script>
 </body>
 </html>
